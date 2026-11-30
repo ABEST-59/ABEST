@@ -1,4 +1,4 @@
-# 📖 Procédure de Post-Installation & Onboarding Serveur (RHEL / Rocky Linux 9)
+# 📖 Procédure de Post-Installation & Onboarding Serveur (RHEL / Rocky Linux 10)
 
 Cette procédure décrit les étapes permettant de préparer, mettre à jour, joindre au domaine Active Directory, sécuriser et enrôler un nouveau serveur Linux (RHEL / Rocky Linux 9) dans l'infrastructure.
 
