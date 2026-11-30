@@ -4,7 +4,7 @@ Cette procédure décrit les étapes permettant de préparer, mettre à jour, jo
 
 ## 📋 Prérequis
 
-* Un serveur RHEL 9 ou Rocky Linux 9 fraîchement installé.
+* Un serveur RHEL 10 ou Rocky Linux 10 fraîchement installé.
 * Un accès `root` ou privilèges `sudo`.
 * Une connectivité réseau vers l'Active Directory, le Proxy Teleport, Rudder et WAPT.
 
@@ -83,9 +83,9 @@ Cette procédure décrit les étapes permettant de préparer, mettre à jour, jo
 
 ### 5. Enrôlement de l'Agent de Gestion de Configuration (Rudder)
 
-1. Installez l'agent Rudder pour RHEL 9 :
+1. Installez l'agent Rudder pour RHEL 10 :
    ```bash
-   sudo dnf install http://repository.rudder.io/rpm/9.1/RHEL_10/x86_64/rudder-agent-9.1.5-1.EL.10.x86_64.rpm -y
+   sudo dnf install http://repository.rudder.io/rpm/9.2/RHEL_10/x86_64/rudder-agent-9.2.1-1.EL.10.x86_64.rpm -y
    ```
 
 2. Préparez la configuration HTTPS :
