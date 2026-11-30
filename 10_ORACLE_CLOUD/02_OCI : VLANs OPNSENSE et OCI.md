@@ -1,4 +1,4 @@
-# Documentation Technique : VPN Site-to-Site IPsec et VLANs entre Oracle Cloud Infrastructure (OCI) et OPNsense
+# OCI : VLANs OPNSENSE et OCI
 
 ## 1. Architecture Globale et Répartition des VLANs
 
