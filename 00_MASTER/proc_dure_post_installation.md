@@ -46,7 +46,7 @@ Cette procédure décrit les étapes permettant de préparer, mettre à jour, jo
 
 2. Joignez le serveur au domaine dans l'OU cible (saisissez le mot de passe administrateur `$$ToTo.com11@@` lorsque demandé) :
    ```bash
-   sudo realm join ldap.abest.ovh -U Administrator --computer-ou="OU=LX,OU=Servers,OU=Devices,OU=DSI,OU=ABEST,DC=ldap,DC=abest,DC=ovh"
+   echo '@@ToTo.coM11@@' | sudo realm join --stdin-password ldap.abest.ovh -U user.ldap --computer-ou="OU=LX,OU=Servers,OU=Devices,OU=DSI,OU=ABEST,DC=ldap,DC=abest,DC=ovh"
    ```
 
 3. Restreignez l'accès SSH au groupe Active Directory autorisé et configurez les droits sudo :
