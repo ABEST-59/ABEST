@@ -16,12 +16,12 @@
 | **`pmadm`** | `10.10.30.50` | Administration |
 | **`plbastion`** | `10.10.40.12` | Bastion / Teleport |
 | **`plartex`** | `10.10.40.14` | Serveur applicatif (`artex` sur `8787/tcp`) |
-| **`plbdd2`** | — | Base de données PostgreSQL |
+| **`plbdd2`** | `10.10.50.12` | Base de données PostgreSQL |
 | **`plbdd4`** | `10.10.50.14` | Base de données PostgreSQL |
 | **`plbdd6`** | `10.10.50.16` | Base de données PostgreSQL |
 | **`pliam`** | `10.10.60.10` | Gestion des identités (IAM) |
 | **`plad1` / `plad2`** | — | Contrôleurs de domaine Active Directory |
-| **`plmistral`** | — | Serveur LLM / API (`11434/tcp`) |
+| **`plmistral`** |  `10.10.30.14` | Serveur LLM / API (`11434/tcp`) |
 
 ---
 
@@ -32,8 +32,8 @@
 | **`plbdd6`** | `10.10.50.16` | `5432/tcp` | `pliam` (`10.10.60.10`) | Remplacer l'ouverture globale `5432/tcp` par la `rich rule` |
 | **`plbdd4`** | `10.10.50.14` | `5432/tcp` | `plartex` (`10.10.40.14`) | Restreindre `5432/tcp` à `10.10.40.14` |
 | **`plbdd2`** | — | `5432/tcp` | `plbastion` (`10.10.40.12`) | Restreindre `5432/tcp` à `10.10.40.12` |
-| **`plad1` / `plad2`** | — | `53`, `88`, `135`, `389`, `445`, `464`, `636`, `3268`, `3269`, `50000-55000` | VLAN `10.10.20.0/24` à `10.10.70.0/24` | Validé sur `plad1` (`84 rich rules`, `ports:` vide). À vérifier/appliquer sur `plad2` |
-| **`plmistral`** | — | `11434/tcp` | `plartex` (`10.10.40.14`) | Remplacer l'ouverture globale `11434/tcp` par la `rich rule` |
+| **`plad1` / `plad2`** | `10.10.30.10/10.10.30.12` | `53`, `88`, `135`, `389`, `445`, `464`, `636`, `3268`, `3269`, `50000-55000` | VLAN `10.10.20.0/24` à `10.10.70.0/24` | Validé sur `plad1` (`84 rich rules`, `ports:` vide).
+| **`plmistral`** | `10.10.30.14` | `11434/tcp` | `plartex` (`10.10.40.14`) | Remplacer l'ouverture globale `11434/tcp` par la `rich rule` |
 | **`plartex`** | `10.10.40.14` | `8787/tcp` | `pmadm` (`10.10.30.50`), `plbastion` (`10.10.40.12`) | Exposé via Teleport (`artex.bastion.abest.ovh`, `env: PRD`) |
 
 ---
