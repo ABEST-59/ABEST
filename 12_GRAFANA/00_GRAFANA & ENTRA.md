@@ -1,4 +1,4 @@
-# Documentation — Authentification SSO Grafana avec Microsoft Entra ID
+# Authentification SSO Grafana avec Microsoft Entra ID
 
 Cette documentation décrit la configuration de l'authentification unique (**SSO**) entre une instance **Grafana** et **Microsoft Entra ID** (anciennement Azure Active Directory), établie à partir des paramètres observés.
 
@@ -94,8 +94,18 @@ skip_org_role_sync = true
 
 ---
 
-## 4. Bonnes pratiques et maintenance
+## 4. Gestion des utilisateurs et des rôles dans Grafana
+
+La gestion des rôles (**Admin**, **Editor**, **Viewer**) s'effectue directement dans Grafana via **Administration > Users and access > Users** :
+
+* Les comptes créés via le SSO Entra ID apparaissent avec l'origine **`AzureAD`** (ex. `adm.cld.bt@abest.ovh`, `adm.cld.st@abest.ovh` avec le rôle `Admin`), aux côtés des comptes locaux (`grafana.com`, ex. `sthorez`).
+
+* **Pourquoi gérer les rôles localement plutôt que via les groupes Entra ID ?** L'utilisation des groupes de sécurité / fonctionnalités avancées de groupes liées aux licences Azure AD / Entra ID étant payante, l'option **Skip organization role sync** est activée : l'authentification reste assurée par Entra ID (filtrée par domaine autorisé `abest.ovh`), tandis que les rôles Grafana sont attribués manuellement dans l'interface Grafana sans dépendre d'une synchronisation de groupes payante.
+
+## 5. Bonnes pratiques et maintenance
 
 * **Rotation des secrets** : anticipez le renouvellement du secret client avant sa date d'expiration (`07/12/2028` dans la configuration actuelle) afin d'éviter toute interruption d'authentification. Mettez à jour la valeur dans Grafana dès la création du nouveau secret côté Entra ID, puis supprimez l'ancien secret.
+
 * **Sécurité des identifiants** : ne stockez jamais la valeur en clair du secret client dans un dépôt Git non chiffré ; privilégiez un gestionnaire de secrets ou des variables d'environnement injectées au démarrage.
-* **Gestion des rôles et groupes** : avec `Skip organization role sync` activé, les rôles Grafana sont gérés localement dans Grafana. Si vous souhaitez piloter automatiquement les rôles (`Viewer`, `Editor`, `Admin`) via des groupes Entra ID, désactivez cette option et configurez les règles de correspondance de rôles (**User mapping** / **Allowed groups**).
+
+* **Contrôle des accès** : vérifiez régulièrement la liste des utilisateurs dans **Administration > Users and access > Users** afin d'ajuster les rôles (`Admin`, `Editor`, `Viewer`) ou de supprimer les comptes qui ne doivent plus accéder à Grafana.
