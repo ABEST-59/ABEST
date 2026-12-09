@@ -50,7 +50,7 @@ Rechargez la configuration et vérifiez l'absence d'erreur de syntaxe ou de règ
 
 ```bash
 sudo -u postgres psql -c "SELECT pg_reload_conf();"
-sudo -u postgres psql -c "SELECT line_number, type, database, user_name, address, auth_method, error FROM pg_hba_file_rules WHERE user_name = 'grafana';"
+sudo -u postgres psql -c "SELECT line_number, type, database, user_name, address, auth_method, error FROM pg_hba_file_rules ORDER BY line_number;"
 ```
 
 ### 1.4 Créer l'extension, le rôle et valider les privilèges
