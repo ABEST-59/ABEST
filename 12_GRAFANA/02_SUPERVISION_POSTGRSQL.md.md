@@ -120,53 +120,52 @@ wc -l /etc/alloy/secrets/dsn
 Ajoutez ou adaptez le pipeline suivant dans `/etc/alloy/config.alloy` (en sécurisant l'URL avec `trimspace(...)`) :
 
 ```alloy
-local.file "postgres_secret_rudder" {
-        filename  = "/etc/alloy/secrets/dsn"
-        is_secret = true
+local.file "postgres_secret_teleportdb" {
+  filename  = "/etc/alloy/secrets/dsn"
+  is_secret = true
 }
 
-prometheus.exporter.postgres "postgres_rudder" {
-        data_source_names  = [trimspace(local.file.postgres_secret_rudder.content)]
-        enabled_collectors = ["database", "locks", "postmaster", "stat_bgwriter", "stat_statements", "stat_user_tables"]
+prometheus.exporter.postgres "postgres_teleportdb" {
+  data_source_names  = [local.file.postgres_secret_teleportdb.content]
+  enabled_collectors = ["database", "locks", "postmaster", "stat_bgwriter", "stat_statements", "stat_user_tables", "stat_database", "stat_checkpointer"]
 
-        stat_statements {
-                exclude_users = ["grafana"]
-        }
+  stat_statements {
+    exclude_users = ["grafana"]
+  }
 
-        autodiscovery {
-                enabled = false
-        }
+  autodiscovery {
+    enabled = false
+  }
 }
 
-database_observability.postgres "postgres_rudder" {
-        data_source_name  = trimspace(local.file.postgres_secret_rudder.content)
-        forward_to        = [loki.relabel.database_observability_postgres_rudder.receiver]
-        targets           = prometheus.exporter.postgres.postgres_rudder.targets
-        enable_collectors = ["query_details", "query_samples", "schema_details", "explain_plans"]
-        exclude_databases = ["postgres"]
+database_observability.postgres "postgres_teleportdb" {
+  data_source_name  = local.file.postgres_secret_teleportdb.content
+  forward_to        = [loki.relabel.database_observability_postgres_teleportdb.receiver]
+  targets           = prometheus.exporter.postgres.postgres_teleportdb.targets
+  enable_collectors = ["query_details", "query_samples", "schema_details", "explain_plans"]
+  exclude_databases  = ["postgres", "template0", "template1"] 
 }
 
-loki.relabel "database_observability_postgres_rudder" {
-        forward_to = [loki.write.grafana_cloud_loki.receiver]
+loki.relabel "database_observability_postgres_teleportdb" {
+  forward_to = [loki.write.grafana_cloud_loki.receiver]
 }
 
-discovery.relabel "database_observability_postgres_rudder" {
-        targets = database_observability.postgres.postgres_rudder.targets
+discovery.relabel "database_observability_postgres_teleportdb" {
+  targets = database_observability.postgres.postgres_teleportdb.targets
 
-        rule {
-                target_label = "job"
-                replacement  = "integrations/grafana"
-        }
-
-        rule {
-                source_labels = ["instance"]
-                target_label  = "dsn"
-        }
+  rule {
+    target_label = "job"
+    replacement  = "integrations/grafana"
+  }
+  rule {
+    source_labels = ["instance"]
+    target_label  = "dsn"
+  }
 }
 
-prometheus.scrape "database_observability_postgres_rudder" {
-        targets    = discovery.relabel.database_observability_postgres_rudder.output
-        forward_to = [prometheus.remote_write.metrics_service.receiver]
+prometheus.scrape "database_observability_postgres_teleportdb" {
+  targets    = discovery.relabel.database_observability_postgres_teleportdb.output
+  forward_to = [prometheus.remote_write.metrics_service.receiver]
 }
 ```
 
