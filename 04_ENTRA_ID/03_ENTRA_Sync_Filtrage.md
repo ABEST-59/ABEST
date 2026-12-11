@@ -28,12 +28,12 @@ L'objectif de cette règle est d'appliquer un **filtrage basé sur un attribut**
 
 Le filtre d'étendue détermine à quels objets utilisateurs la règle va s'appliquer.
 
-* **Attribut (Attribute) :** `msDS-cloudExtensionAttribute1` *(tronqué à `msDS-cloudExtensionAttribut` dans l'interface)*
+* **Attribut (Attribute) :** `info` *(tronqué à `msDS-cloudExtensionAttribut` dans l'interface)*
 * **Opérateur (Operator) :** `NOTEQUAL`
 * **Valeur (Value) :** `OUI`
 
 **Logique appliquée :**  
-La règle cible tous les utilisateurs dont l'attribut `msDS-cloudExtensionAttribute1` est **différent** de `OUI` (cela inclut les valeurs vides/`null` ou toute autre chaîne de caractères).
+La règle cible tous les utilisateurs dont l'attribut `info` est **différent** de `OUI` (cela inclut les valeurs vides/`null` ou toute autre chaîne de caractères).
 
 ---
 
@@ -60,12 +60,12 @@ Lorsqu'un utilisateur correspond au filtre d'étendue défini à l'étape 3, la 
 
 ## 6. Synthèse du fonctionnement (Workflow)
 
-1. **Cas A : L'utilisateur possède `msDS-cloudExtensionAttribute1 = OUI` dans l'AD**
+1. **Cas A : L'utilisateur possède `info = OUI` dans l'AD**
    * La condition `NOTEQUAL OUI` est fausse.
    * La règle `In from AD - User Group Filter` (Priorité 50) est ignorée.
    * Les règles standards suivantes (Priorités 100+) prennent le relais et **l'utilisateur est synchronisé vers Entra ID**.
 
-2. **Cas B : L'utilisateur n'a pas `msDS-cloudExtensionAttribute1 = OUI` (attribut vide ou autre valeur)**
+2. **Cas B : L'utilisateur n'a pas `info = OUI` (attribut vide ou autre valeur)**
    * La condition `NOTEQUAL OUI` est vraie.
    * La règle s'exécute en priorité 50 et définit `cloudFiltered = True`.
    * **L'utilisateur est bloqué dans le Metaverse et n'est pas synchronisé vers Entra ID** (ou est déplacé vers la corbeille Entra ID s'il existait déjà).
@@ -77,7 +77,7 @@ Lorsqu'un utilisateur correspond au filtre d'étendue défini à l'étape 3, la 
 * **Pour autoriser la synchronisation d'un utilisateur :**
   1. Ouvrir la console *Utilisateurs et ordinateurs Active Directory* (avec les fonctionnalités avancées activées) ou l'éditeur d'attributs.
   2. Ouvrir les propriétés du compte utilisateur cible -> onglet **Éditeur d'attributs**.
-  3. Rechercher l'attribut `msDS-cloudExtensionAttribute1`.
+  3. Rechercher l'attribut `info`.
   4. Définir la valeur exactement sur **`OUI`** (en majuscules).
   5. Attendre le prochain cycle de synchronisation (30 min par défaut) ou forcer un cycle delta via PowerShell :
      ```powershell
@@ -85,5 +85,5 @@ Lorsqu'un utilisateur correspond au filtre d'étendue défini à l'étape 3, la 
      ```
 
 * **Pour stopper la synchronisation d'un utilisateur :**
-  1. Vider l'attribut `msDS-cloudExtensionAttribute1` (ou modifier sa valeur).
+  1. Vider l'attribut `info` (ou modifier sa valeur).
   2. Au prochain cycle de synchronisation, le compte sera déprovisionné d'Entra ID.
