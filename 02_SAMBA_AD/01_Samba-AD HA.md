@@ -253,12 +253,16 @@ https://samba.tranquil.it/doc/fr/samba_config_server-server_secondary_redhat.htm
 Éditez le fichier `/etc/samba/smb.conf` :
 
 ```ini
+# Global parameters
 [global]
-        dns forwarder = 8.8.4.4
+        dns forwarder = 10.10.30.254
 #       dns strict mode = yes
         dns zone scavenging = yes
+        allow dns updates = secure only
+        
+        ntp signd socket directory = /var/lib/samba/ntp_signd
 
-        netbios name = PLDC2
+        netbios name = PLAD2
         realm = LDAP.ABEST.OVH
         server role = active directory domain controller
         workgroup = ABEST
@@ -270,6 +274,14 @@ https://samba.tranquil.it/doc/fr/samba_config_server-server_secondary_redhat.htm
         # disable netbios
         disable netbios = yes
         smb ports = 445
+        server min protocol = SMB3_11
+        client min protocol = SMB3_11
+        server signing = mandatory
+        client signing = mandatory
+        smb encrypt = required
+        
+        #RPC_PORTS
+        rpc server dynamic port range = 50000-55000
 
         # disable printing services
         printcap name = /dev/null
@@ -277,6 +289,14 @@ https://samba.tranquil.it/doc/fr/samba_config_server-server_secondary_redhat.htm
         disable spoolss = yes
         printing = bsd
 
+        # --- BANNISSEMENT DES PROTOCOLES OBSOLÈTES (LM & NTLMv1) ---
+        ntlm auth = disabled
+        #lanman auth = no
+        #ntlm auth = ntlmv2-only
+        #client lanman auth = no
+        #client ntlmv2 auth = yes
+
+        kdc enable fast = yes
 
         # enable extra hashes
         password hash userPassword schemes = CryptSHA256 CryptSHA512
@@ -286,10 +306,13 @@ https://samba.tranquil.it/doc/fr/samba_config_server-server_secondary_redhat.htm
         tls keyfile = /etc/samba/tls/key.pem
         tls certfile = /etc/samba/tls/cert.pem
         tls cafile = /etc/samba/tls/ca.pem
+        tls priority = NORMAL:-VERS-ALL:+VERS-TLS1.3
+        #tls priority = NONE:+SECURE256:-VERS-ALL:+VERS-TLS1.3
         #tls priority = NONE:+SECURE256:-VERS-ALL:+VERS-TLS1.2:+VERS-TLS1.3
         #tls crlfile = /etc/samba/tls/mydomain_authentication.crl
         #tls dhparams file = /etc/samba/tls/srvads.mydomain.lan.dhparams
 
+        # Durcissement LDAP (exige SASL/Kerberos signé)
         ldap server require strong auth = yes
 
         # enable audit log
