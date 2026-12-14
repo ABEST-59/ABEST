@@ -1,4 +1,4 @@
-# Supervision des certificats LDAPS depuis plhaproxy
+# Supervision des certificats HTTPS depuis plhaproxy
 
 Ce document décrit l'ajout de la sonde **LDAPS** (port **636**) sur **plhaproxy** pour surveiller les certificats TLS de **plad1** (`plad1.ldap.abest.ovh:636`) et **plad2** (`plad2.ldap.abest.ovh:636`) via **Grafana Alloy** et **Grafana Cloud**, en conservant les modules HTTP existants dans `/etc/alloy/blackbox.yml`.
 
