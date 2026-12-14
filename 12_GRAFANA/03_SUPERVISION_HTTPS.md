@@ -60,37 +60,49 @@ sudo chmod 640 /etc/alloy/blackbox.yml
 Ajouter les blocs suivants dans `/etc/alloy/config.alloy` sur `plhaproxy` (en vérifiant que le composant `prometheus.remote_write.metrics_service.receiver` existe bien dans votre configuration) :
 
 ```alloy
-prometheus.exporter.blackbox "ldaps" {
-  config_file = "/etc/alloy/blackbox.yml"
+prometheus.exporter.blackbox "https" {
+        config_file = "/etc/alloy/blackbox.yml"
 
-  target {
-    name    = "samba-ad-ldaps-ad1"
-    address = "plad1.ldap.abest.ovh:636"
-    module  = "ldaps"
-  }
+        target {
+                name    = "bastion"
+                address = "https://bastion.abest.ovh"
+        }
 
-  target {
-    name    = "samba-ad-ldaps-ad2"
-    address = "plad2.ldap.abest.ovh:636"
-    module  = "ldaps"
-  }
+        target {
+                name    = "rudder"
+                address = "https://rudder.abest.ovh"
+        }
+
+        target {
+                name    = "wazuh"
+                address = "https://wazuh.abest.ovh"
+        }
+
+        target {
+                name    = "opnsense"
+                address = "https://opnsense.abest.ovh"
+        }
 }
 
-discovery.relabel "blackbox_ldaps" {
-  targets = prometheus.exporter.blackbox.ldaps.targets
+discovery.relabel "blackbox_https" {
+        targets = prometheus.exporter.blackbox.https.targets
 
-  rule {
-    source_labels = ["__param_target"]
-    regex         = "(.+)"
-    replacement   = "ldaps://$1"
-    target_label  = "instance"
-  }
+        rule {
+                source_labels = ["__param_target"]
+                target_label  = "instance"
+        }
+        rule {
+                source_labels = ["__param_target"]
+                regex         = "https://rudder\\.abest\\.ovh"
+                target_label  = "__param_module"
+                replacement   = "http_rudder"
+        }
 }
 
-prometheus.scrape "blackbox_ldaps" {
-  targets      = discovery.relabel.blackbox_ldaps.output
-  honor_labels = true
-  forward_to   = [prometheus.remote_write.metrics_service.receiver]
+prometheus.scrape "blackbox" {
+        targets      = discovery.relabel.blackbox_https.output
+        honor_labels = true
+        forward_to   = [prometheus.remote_write.metrics_service.receiver]
 }
 ```
 
