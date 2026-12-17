@@ -67,7 +67,7 @@ Cette procédure décrit les étapes permettant de préparer, mettre à jour, jo
 2. Configurez l'agent Teleport auprès du bastion :
    ```bash
    sudo teleport node configure \
-     --token 3e67fe5b86c8146dd530e3bf6d369da7 \
+     --token 32c70801eb73f342d8d8d5eb64d7e141 \
      --ca-pin sha256:bf8a6db4179690ed87ba788089818ab4c5ac12c2d3e352a93554b256aed4668d \
      --proxy bastion.abest.ovh:443 \
      --labels Infra=PRD \
